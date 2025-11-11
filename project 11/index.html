@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>احسبلي</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- FontAwesome Icons -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <!-- الجزء العلوي (لوجو + أيقونات) -->
+    <div class="cart-container">
+      <div class="top-nav">
+        <div class="logo">COMMERCIAL SERVICE</div>
+        <div class="icons">
+          <!-- <i class="fas fa-search" id="searchIcon"></i> -->
+          <a href="signup.html"
+            ><i class="fas fa-user-plus" id="signupIcon"></i
+          ></a>
+          <i class="fa-solid fa-bag-shopping" id="cartIcon"></i>
+          <span id="cart-count"></span>
+          <i class="fas fa-heart" id="favIcon"></i>
+        </div>
+      </div>
+    </div>
+    <!-- المنيو -->
+    <div class="main-menu">
+      <a href="index.html">HOME</a>
+      <a href="calculator.html">CALCULATOR</a>
+      <a href="guides.html">GUIDES</a>
+      <a href="market.html">MARKET</a>
+      <a href="dashboard.html">DASHOARD</a>
+    </div>
+
+    <!-- الكلمات الصفر -->
+    <div class="features">
+      <div class="feature">
+        <i class="fa-solid fa-drumstick-bite"></i>
+        إنتاج دواجن صحية
+      </div>
+
+      <div class="feature">
+        <i class="fa-solid fa-seedling"></i>
+        علف عضوي متوازن
+      </div>
+
+      <div class="feature">
+        <i class="fa-solid fa-user-md"></i>
+        دعم بيطري مستمر
+      </div>
+
+      <div class="feature">
+        <i class="fa-solid fa-chart-line"></i>
+        تقارير وإحصائيات دقيقة
+      </div>
+    </div>
+
+    <!-- البوب اب -->
+    <div
+      id="popup"
+      class="popup"
+      style="
+        display: none;
+        justify-content: center;
+        align-items: center;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+      "
+    >
+      <div
+        class="popup-content"
+        style="
+          background: #fff;
+          padding: 20px;
+          border-radius: 10px;
+          min-width: 300px;
+          text-align: center;
+          position: relative;
+        "
+      >
+        <span
+          id="closePopup"
+          style="
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: bold;
+          "
+          >&times;</span
+        >
+        <div id="popupBody">هنا هيظهر المحتوى</div>
+      </div>
+    </div>
+
+    <div class="banner">
+      <div
+        id="poultryCarousel"
+        class="carousel slide carousel-fade"
+        data-bs-ride="carousel"
+      >
+        <div class="carousel-inner">
+          <!-- الصورة الأولى -->
+          <div class="carousel-item active">
+            <img
+              src="img/WhatsApp Image 2025-09-23 at 00.02.53_fa55e91d.jpg"
+              class="d-block w-100"
+              style="height: 500px; object-fit: cover"
+              alt="banner1"
+            />
+          </div>
+          <!-- الصورة الثانية -->
+          <div class="carousel-item">
+            <img
+              src="img/WhatsApp Image 2025-09-24 at 16.34.12_3fd16709.jpg"
+              class="d-block w-100"
+              style="height: 500px; object-fit: cover"
+              alt="banner2"
+            />
+          </div>
+          <!-- الصورة الثالثة -->
+          <div class="carousel-item">
+            <img
+              src="img/WhatsApp Image 2025-09-24 at 16.34.59_00b3b6fa.jpg"
+              class="d-block w-100"
+              style="height: 500px; object-fit: cover"
+              alt="banner3"
+            />
+          </div>
+          <!-- الصورة الرابعة -->
+          <div class="carousel-item">
+            <img
+              src="img/WhatsApp Image 2025-09-23 at 00.10.18_87317b7a.jpg"
+              class="d-block w-100"
+              style="height: 500px; object-fit: cover"
+              alt="banner4"
+            />
+          </div>
+        </div>
+
+        <!-- أزرار التنقل -->
+        <button
+          class="carousel-control-prev"
+          type="button"
+          data-bs-target="#poultryCarousel"
+          data-bs-slide="prev"
+        >
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button
+          class="carousel-control-next"
+          type="button"
+          data-bs-target="#poultryCarousel"
+          data-bs-slide="next"
+        >
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- النص وزر الدعوة -->
+    <div class="welcome-box text-center">
+  <h3 class="welcome-title"> Welcome to the Poultry Projects Management System</h3>
+  <p class="welcome-subtitle">كل ما تحتاجه لإدارة مشروعك الزراعي في مكان واحد</p>
+</div>
+
+    <div class="container mt-5 text-light">
+      <div class="row g-4">
+        <!-- الحاسبة -->
+        <div class="col-md-4">
+          <div class="feature-box text-center">
+            <i class="fa-solid fa-chart-pie fa-3x text-danger feature-icon"></i>
+            <h3 class="fw-bold mt-3" style="color: #ff6b6b;">حاسبة دورة التربية</h3>
+            <p class="text-secondary">احسب التكاليف والعوائد بدقة وسهولة.</p>
+          </div>
+        </div>
+
+        <!-- الدورات -->
+        <div class="col-md-4">
+          <div class="feature-box text-center">
+            <i
+              class="fa-solid fa-graduation-cap fa-3x text-success feature-icon"
+            ></i>
+            <h3 class="fw-bold mt-3" style="color: #50e07e;">دورات تعليمية</h3>
+            <p class="text-secondary">تعلم أفضل الممارسات في تربية الدواجن.</p>
+          </div>
+        </div>
+
+        <!-- السوق -->
+        <div class="col-md-4">
+          <div class="feature-box text-center">
+            <i
+              class="fa-solid fa-cart-shopping fa-3x text-primary feature-icon"
+            ></i>
+            <h3 class="fw-bold mt-3" style="color: #2b56f0;">سوق بسيط</h3>
+            <p class="text-secondary">اشترِ وبيع مستلزمات الدواجن بسهولة.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- </div> -->
+
+    <!-- Section -->
+    <section class="py-5">
+      <div class="container text-center">
+       <h2 class="fw-bold mb-4" style="color: #509de0;">
+  We are here to make poultry management easier for you
+</h2>
+
+<p class="lead mb-5" style="color: #8db4d6;">
+  With our system, you will find everything you need in one place:
+</p>
+
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+              <div class="card-body">
+                <h5 class="card-title text-success">
+                  <i class="fa-solid fa-calculator"></i> Smart Flock Cycle
+                  Calculator
+                </h5>
+                <p class="card-text"style="color: #69d966;">
+                  Track and manage your poultry cycles with accuracy.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+              <div class="card-body">
+                <h5 class="card-title text-info">
+                  <i class="fa-solid fa-chalkboard-user"></i> Educational
+                  Courses
+                </h5>
+                <p class="card-text"style="color:#66ccd9;">
+                  Learn the best practices from trusted experts.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+              <div class="card-body">
+                <h5 class="card-title text-warning">
+                  <i class="fa-solid fa-store"></i> Simple Marketplace
+                </h5>
+                <p class="card-text"style="color: #d9bf66;">Buy and sell what you need with ease.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5">
+          <a
+            href="login.html"
+            class="btn btn-primary btn-lg rounded-pill shadow d-inline"style="color: #66d9b7;"
+          >
+            Join Us Today
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <div class="container mt-5">
+      <div
+        class="card shadow-lg border-0 rounded-4"
+        style="background: #f4fff4 ;color: black;"
+      >
+        <div class="card-body">
+          <h3 class="card-title mb-3 text-success">من نحن</h3>
+
+          <!-- النص المختصر -->
+          <p class="card-text text-secondary" style="color: black;">
+            في عالم صناعة الدواجن، حيث تتشابك التفاصيل اليومية بين الأعلاف
+            والأدوية والتحصينات ومعدلات النمو والإنتاج، يصبح التحدي الأكبر أمام
+            المربين وأصحاب المزارع هو الإدارة المالية الدقيقة...
+          </p>
+
+          <!-- زر التوسيع -->
+          <button
+            class="btn btn-success px-4 d-flex align-items-center gap-2"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#moreText"
+            aria-expanded="false"
+            aria-controls="moreText"
+            id="toggleBtn"
+          >
+            <span id="btnText">اقرأ المزيد</span>
+            <i class="bi bi-chevron-down arrow-icon"></i>
+          </button>
+
+          <!-- النص الكامل -->
+          <div class="collapse mt-3" id="moreText">
+            <p class="card-text text-secondary">
+              ومن هنا جاءت فكرتنا: إنشاء نظام حسابات متكامل لدورات الدواجن يضع
+              كل الأرقام أمامك بوضوح ويحّول الفوضى إلى بيانات دقيقة تساعدك على
+              اتخاذ قرارات أفضل.
+              <br /><br />
+              <b>رسالتنا</b>
+              <br />
+
+              نحن في [احسبلي ] نؤمن أن نجاح أي مشروع دواجن لا يكتمل إلا بالإدارة
+              الذكية. لذلك صممنا نظامًا عمليًا وسهل الاستخدام يساعد المربين على:
+              تسجيل أعداد الكتاكيت منذ بداية الدورة. متابعة نسب النفوق بشكل
+              دوري. احتساب كميات العلف المستهلكة. تسجيل الأدوية والتحصينات. حساب
+              مصاريف الكهرباء والمياه والعمالة. استخراج الإيرادات النهائية وصافي
+              الربح أو الخسارة. كل ذلك بخطوات بسيطة وسريعة، دون الحاجة لخبرة
+              محاسبية متخصصة.
+              <br /><br />
+              <b>مميزات النظام</b>
+              <br />
+
+              النظام لا يقتصر على إدخال البيانات فقط، بل يوفر تقارير تحليلية
+              متقدمة توضح مسار الدورة بالكامل: تقرير بالمصروفات الكلية موزعة على
+              كل بند. حساب تكلفة الكتكوت الواحد وتكلفة الكيلو المنتج. متابعة
+              معدلات النمو أسبوعيًا وربطها بالاستهلاك الفعلي للعلف. مقارنة بين
+              دورات مختلفة لتحديد الأكفأ والأفضل. تنبيهات بمواعيد التحصينات
+              وملاحظات عن ارتفاع التكاليف.
+
+              <br /><br />
+              <b>لماذا نحن؟</b>
+              <br />
+
+              ما يميز مشروعنا أننا لا نقدم مجرد برنامج جامد، بل حل عملي وواقعي
+              تم تطويره بناءً على تجارب المربين ومشكلاتهم الحقيقية. استمعنا إلى
+              المزارعين. جمعنا أبرز التحديات التي يواجهونها. صممنا النظام ليكون
+              مساعدًا لهم في أرض الواقع. النظام سريع، بسيط، وسهل الاستخدام حتى
+              لمن لا يجيدون التعامل مع التكنولوجيا بشكل كامل.  
+               
+              <br /><br />
+              <b>رؤيتنا</b>
+              <br />
+
+              أن نصبح الشريك الأساسي لكل مربي دواجن يسعى للنجاح والاستقرار. نؤمن
+              أن الزراعة الحديثة لا تنفصل عن التكنولوجيا. نرى أن الأدوات الرقمية
+              هي السبيل لمزارع أكثر استدامة وربحية.
+             
+              <br /><br />
+              <b>تطوير مستمر</b>
+              <br />
+
+              نعمل باستمرار على إضافة مزايا جديدة، مثل: ربط الحسابات بتطبيقات
+              الهاتف للوصول في أي وقت. خاصية مقارنة الأسعار السوقية للأعلاف
+              والأدوية. حساب استهلاك العلف للفرد الواحد بدقة عالية. تقارير
+              رسومية سهلة القراءة لفهم النتائج بسرعة.
+            
+              <br /><br />
+              <b>في الختام</b>
+              <br />
+
+              إن "نظام حسابات دورات الدواجن" ليس مجرد برنامج، بل شريك نجاح
+              يساعدك على تحويل جهدك في التربية إلى نتائج ملموسة وأرباح واضحة.
+              معًا نصنع مستقبلًا أكثر استقرارًا وربحية لصناعة الدواجن، التي تمثل
+              أحد أعمدة الأمن الغذائي في مصر والعالم العربي.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <br /><br />
+    <footer>
+      <div class="footer-container">
+        <!-- عمود 1 -->
+        <div class="footer-col">
+          <h3>احسبلي</h3>
+          <p>كل ما تحتاجه لإدارة مشروعك.</p>
+          <p>
+            مقر الرئيسي،أسوان ، مصر <br />
+           201122716835+ <br />
+            karammohamedmostafa@gmail.com
+          </p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- عمود 2 -->
+        <div class="footer-col">
+          <h3>الخدمات</h3>
+          <ul>
+            <li><a href="#">الحاسبة الذكية</a></li>
+            <li><a href="#">الدورات التعليمية</a></li>
+            <li><a href="#">سوق الدواجن</a></li>
+            <li><a href="#">الدعم البيطري</a></li>
+            <li><a href="#">تقارير وإحصائيات</a></li>
+          </ul>
+        </div>
+
+        <!-- عمود 3 -->
+        <div class="footer-col">
+          <h3>روابط إضافية</h3>
+          <ul>
+            <li><a href="#">المدونة</a></li>
+            <li><a href="#">دليل المشتريات</a></li>
+            <li><a href="#">تواصل معنا</a></li>
+            <li><a href="#">عن النظام</a></li>
+            <li><a href="#">سياسة الخصوصية</a></li>
+          </ul>
+        </div>
+
+        <!-- عمود 4 -->
+        <div class="footer-col">
+          <h3>من المدونة</h3>
+          <div class="blog-post">
+            <strong>24 سبتمبر</strong>
+            <p>أفضل طرق تقليل نفوق الدواجن في الدورة الإنتاجية.</p>
+            <span>5 تعليقات</span>
+          </div>
+          <div class="blog-post">
+            <strong>20 سبتمبر</strong>
+            <p>كيف تختار العلف المناسب لمزرعتك؟</p>
+            <span>2 تعليق</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <div class="footer-bottom">دواجن مزرعتي © – جميع الحقوق محفوظة 2025</div>
+  </body>
+</html>

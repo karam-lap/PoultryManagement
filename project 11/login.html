@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل مستخدم جديد</title>
+  <script src="signup.js" defer></script> <!-- فصلت الجافاسكربت في ملف خارجي -->
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  
+  <div class="container">
+    <h2>📋 تسجيل مستخدم جديد</h2>
+    <form id="signupForm">
+      <input type="text" name="fullname" placeholder="الاسم الكامل" required>
+      <input type="text" name="nationalID" placeholder="الرقم القومي" required pattern="\d{14}" title="يجب أن يكون الرقم القومي 14 رقم">
+      <input type="text" name="farmName" placeholder="الاسم التجاري للمزرعة" required>
+      <input type="email" name="email" placeholder="البريد الإلكتروني" required>
+      
+      
+<div class="password-row">
+  <input type="password" id="password" name="password" placeholder="كلمة السر" required />
+  <button type="button" id="togglePassword" aria-pressed="false" aria-label="إظهار/إخفاء كلمة السر">👁️</button>
+</div>
+
+
+      <label>الخدمات المطلوبة:</label>
+      <select name="services" required>
+        <option style="color: gold;">اختر خدمة</option>
+        <option value="حاسبة">حاسبة</option>
+        <option value="علف">علف</option>
+        <option value="كتاكيت">كتاكيت</option>
+        <option value="أدوية">أدوية</option>
+        <option value="شراء">شراء</option>
+        <option value="بيع منتجات">بيع منتجات</option>
+      </select>
+
+      <textarea name="serviceRequest" placeholder="صف الخدمة التي تحتاجها"></textarea>
+
+      <p class="note">🔒 هذه البيانات محفوظة في مكان آمن للتعرف على احتياجاتك وتوفيرها لك.</p>
+
+      <button href="index.html" type="submit">تسجيل</button>
+    </form>
+    <p>لديك حساب؟ <a href="signup.html">تسجيل الدخول</a></p>
+    <div id="message"></div>
+  </div>
+
+
+  <script src="signup.js" defer></script>
+</body>
+</html>

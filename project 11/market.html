@@ -1,0 +1,524 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ماركتي</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+ <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <!-- CSS خارجي -->
+  <link rel="stylesheet" href="market.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="bg-dark text-light">
+
+ 
+
+  <!-- الجزء العلوي (لوجو + أيقونات) -->
+   <div class="cart-container">
+  <div class="top-nav">
+    <div class="logo">التسويق</div>
+    <div class="icons">
+      <!-- <i class="fas fa-search" id="searchIcon"></i> -->
+      <a href="signup.html"><i class="fas fa-user-plus" id="signupIcon"></i></a>
+      <i class="fa-solid fa-bag-shopping" id="cartIcon"></i>
+  <span id="cart-count" ></span>
+      <i class="fas fa-heart" id="favIcon"></i>
+    </div>
+  </div>
+</div>
+  <!-- المنيو -->
+  <div class="main-menu">
+    <a href="index.html">HOME</a>
+    <a href="calculator.html">CALCULATOR</a>
+    <a href="guides.html">GUIDES</a>
+    <a href="market.html">MARKET</a>
+    <a href="dashboard.html">DASHOARD</a>
+  </div>
+
+  <!-- الكلمات الصفر -->
+ <div class="features">
+  <div class="feature">
+     <i class="fa-solid fa-drumstick-bite"></i>
+   إنتاج دواجن صحية 
+  </div>
+
+  <div class="feature">
+     <i class="fa-solid fa-seedling"></i>
+    علف عضوي متوازن
+  </div>
+
+  <div class="feature">
+     <i class="fa-solid fa-user-md"></i>
+    دعم بيطري مستمر
+  </div>
+
+  <div class="feature">
+     <i class="fa-solid fa-chart-line"></i>
+    تقارير وإحصائيات دقيقة
+  </div>
+</div>
+ 
+  <!-- البوب اب -->
+  <div id="popup" class="popup" style="display:none; justify-content:center; align-items:center; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5);">
+    <div class="popup-content" style="background:#fff; padding:20px; border-radius:10px; min-width:300px; text-align:center; position:relative;">
+      <span id="closePopup" style="position:absolute; top:10px; right:15px; cursor:pointer; font-size:20px; font-weight:bold;">&times;</span>
+      <div id="popupBody">هنا هيظهر المحتوى</div>
+    </div>
+  </div>
+
+
+  <!-- البحث -->
+  <div class="container my-4">
+    <input type="text" id="searchBox" class="form-control bg-secondary text-light" placeholder="ابحث عن شركة...">
+  </div>
+
+  <br> <br><br><br><br>
+
+  <!-- الكروت -->
+  <div class="container">
+    <div class="row g-4" id="cardsContainer">
+      
+      <!-- كرت الأعلاف -->
+      <div class="col-md-4">
+        <div class="card bg-secondary text-light shadow-lg h-100">
+          <img src="img/WhatsApp Image 2025-09-28 at 17.30.00_b4df59e1.jpg" class="card-img-top" alt="شركة الأعلاف">
+          <div class="card-body">
+            <h5 class="card-title">شركة KAYAN للأعلاف</h5>
+            <p class="card-text">
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-half text-warning"></i>
+              <i class="bi bi-star text-warning"></i>
+            </p>
+            <div class="d-flex justify-content-between">
+              <button class="btn btn-outline-danger fav-btn">مفضل</button>
+              <button class="btn btn-outline-warning cart-btn">اطلب</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+       <!-- كرت الأعلاف -->
+      <div class="col-md-4">
+        <div class="card bg-secondary text-light shadow-lg h-100">
+          <img src="img/WhatsApp Image 2025-09-29 at 00.42.13_59253c09.jpg" class="card-img-top" alt="شركة الأعلاف">
+          <div class="card-body">
+            <h5 class="card-title">شركة الوطنية للأعلاف</h5>
+            <p class="card-text">
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-half text-warning"></i>
+              <i class="bi bi-star text-warning"></i>
+            </p>
+            <div class="d-flex justify-content-between">
+              <button class="btn btn-outline-danger fav-btn">مفضل</button>
+              <button class="btn btn-outline-warning cart-btn">اطلب</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+       <!-- كرت الأعلاف -->
+      <div class="col-md-4">
+        <div class="card bg-secondary text-light shadow-lg h-100">
+          <img src="img/WhatsApp Image 2025-09-29 at 00.42.13_2f2e513c.jpg" class="card-img-top" alt="شركة الأعلاف">
+          <div class="card-body">
+            <h5 class="card-title">شركة الدقهلية للأعلاف</h5>
+            <p class="card-text">
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-half text-warning"></i>
+              <i class="bi bi-star text-warning"></i>
+            </p>
+            <div class="d-flex justify-content-between">
+              <button class="btn btn-outline-danger fav-btn">مفضل</button>
+              <button class="btn btn-outline-warning cart-btn">اطلب</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+       <!-- كرت الأعلاف -->
+      <div class="col-md-4">
+        <div class="card bg-secondary text-light shadow-lg h-100">
+          <img src="img/WhatsApp Image 2025-09-29 at 00.42.13_f2bfeffd.jpg" class="card-img-top" alt="شركة الأعلاف">
+          <div class="card-body">
+            <h5 class="card-title">شركة الوادي للأعلاف</h5>
+            <p class="card-text">
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-half text-warning"></i>
+              <i class="bi bi-star text-warning"></i>
+            </p>
+            <div class="d-flex justify-content-between">
+              <button class="btn btn-outline-danger fav-btn">مفضل</button>
+              <button class="btn btn-outline-warning cart-btn">اطلب</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+       <!-- كرت الأعلاف -->
+      <div class="col-md-4">
+        <div class="card bg-secondary text-light shadow-lg h-100">
+          <img src="img/WhatsApp Image 2025-09-29 at 00.49.18_5fdf5271.jpg" class="card-img-top" alt="شركة الأعلاف">
+          <div class="card-body">
+            <h5 class="card-title">شركة السلام للأعلاف</h5>
+            <p class="card-text">
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-half text-warning"></i>
+              <i class="bi bi-star text-warning"></i>
+            </p>
+            <div class="d-flex justify-content-between">
+              <button class="btn btn-outline-danger fav-btn">مفضل</button>
+              <button class="btn btn-outline-warning cart-btn">اطلب</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- كرت الأدوية -->
+      <div class="col-md-4">
+        <div class="card bg-secondary text-light shadow-lg h-100">
+          <img src="img/WhatsApp Image 2025-09-29 at 00.02.04_05784a7e.jpg" class="card-img-top" alt="شركة الأدوية">
+          <div class="card-body">
+            <h5 class="card-title">شركة PURE FATEللأدوية</h5>
+            <p class="card-text">
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star text-warning"></i>
+            </p>
+            <div class="d-flex justify-content-between">
+              <button class="btn btn-outline-danger fav-btn">مفضل</button>
+              <button class="btn btn-outline-warning cart-btn">اطلب</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card bg-secondary text-light shadow-lg h-100">
+          <img src="img/WhatsApp Image 2025-09-29 at 00.02.04_96be57ae.jpg" class="card-img-top" alt="شركة الأعلاف">
+          <div class="card-body">
+            <h5 class="card-title">شركة United trend للأعلاف</h5>
+            <p class="card-text">
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-half text-warning"></i>
+              <i class="bi bi-star text-warning"></i>
+            </p>
+            <div class="d-flex justify-content-between">
+              <button class="btn btn-outline-danger fav-btn">مفضل</button>
+              <button class="btn btn-outline-warning cart-btn">اطلب</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card bg-secondary text-light shadow-lg h-100">
+          <img src="img/WhatsApp Image 2025-09-29 at 00.02.04_9414dc0f.jpg" class="card-img-top" alt="شركة الأعلاف">
+          <div class="card-body">
+            <h5 class="card-title">شركة MEGAvent للأعلاف</h5>
+            <p class="card-text">
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-half text-warning"></i>
+              <i class="bi bi-star text-warning"></i>
+            </p>
+            <div class="d-flex justify-content-between">
+              <button class="btn btn-outline-danger fav-btn">مفضل</button>
+              <button class="btn btn-outline-warning cart-btn">اطلب</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- كرت الكتاكيت -->
+      <div class="col-md-4">
+        <div class="card bg-secondary text-light shadow-lg h-100">
+          <img src="img/WhatsApp Image 2025-09-29 at 00.02.05_939e00bd.jpg" class="card-img-top" alt="شركة الكتاكيت">
+          <div class="card-body">
+            <h5 class="card-title">شركة القاهرة للكتاكيت</h5>
+            <p class="card-text">
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-half text-warning"></i>
+            </p>
+            <div class="d-flex justify-content-between">
+              <button class="btn btn-outline-danger fav-btn">مفضل</button>
+              <button class="btn btn-outline-warning cart-btn">اطلب</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+        <div class="col-md-4">
+        <div class="card bg-secondary text-light shadow-lg h-100">
+          <img src="img/WhatsApp Image 2025-09-29 at 00.02.06_9cbc507f.jpg" class="card-img-top" alt="شركة الكتاكيت">
+          <div class="card-body">
+            <h5 class="card-title">شركة كيرو ثري للكتاكيت</h5>
+            <p class="card-text">
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-half text-warning"></i>
+            </p>
+            <div class="d-flex justify-content-between">
+              <button class="btn btn-outline-danger fav-btn">مفضل</button>
+              <button class="btn btn-outline-warning cart-btn">اطلب</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+        <div class="col-md-4">
+        <div class="card bg-secondary text-light shadow-lg h-100">
+          <img src="img/WhatsApp Image 2025-09-29 at 00.02.06_ab0da48d.jpg" class="card-img-top" alt="شركة الكتاكيت">
+          <div class="card-body">
+            <h5 class="card-title">شركة آمات للكتاكيت</h5>
+            <p class="card-text">
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-half text-warning"></i>
+            </p>
+            <div class="d-flex justify-content-between">
+              <button class="btn btn-outline-danger fav-btn">مفضل</button>
+              <button class="btn btn-outline-warning cart-btn">اطلب</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+        <div class="col-md-4">
+        <div class="card bg-secondary text-light shadow-lg h-100">
+          <img src="img/WhatsApp Image 2025-09-29 at 00.02.05_fbc1c999.jpg" class="card-img-top" alt="شركة الكتاكيت">
+          <div class="card-body">
+            <h5 class="card-title">شركة الوطنية للكتاكيت</h5>
+            <p class="card-text">
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-half text-warning"></i>
+            </p>
+            <div class="d-flex justify-content-between">
+              <button class="btn btn-outline-danger fav-btn">مفضل</button>
+              <button class="btn btn-outline-warning cart-btn">اطلب</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+        <div class="col-md-4">
+        <div class="card bg-secondary text-light shadow-lg h-100">
+          <img src="img/WhatsApp Image 2025-09-28 at 17.30.00_ae2f6078.jpg" class="card-img-top" alt="شركة الكتاكيت">
+          <div class="card-body">
+            <h5 class="card-title">شركة الوادي للكتاكيت</h5>
+            <p class="card-text">
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-half text-warning"></i>
+            </p>
+            <div class="d-flex justify-content-between">
+              <button class="btn btn-outline-danger fav-btn">مفضل</button>
+              <button class="btn btn-outline-warning cart-btn">اطلب</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- كرت المستلزمات -->
+      <div class="col-md-4">
+        <div class="card bg-secondary text-light shadow-lg h-100">
+          <img src="img/WhatsApp Image 2025-09-30 at 20.08.52_cfe33616.jpg" class="card-img-top" alt="شركة المستلزمات">
+          <div class="card-body">
+            <h5 class="card-title">شركة شاكو للمستلزمات</h5>
+            <p class="card-text">
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star text-warning"></i>
+              <i class="bi bi-star text-warning"></i>
+            </p>
+            <div class="d-flex justify-content-between">
+              <button class="btn btn-outline-danger fav-btn">مفضل</button>
+              <button class="btn btn-outline-warning cart-btn">اطلب</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card bg-secondary text-light shadow-lg h-100">
+          <img src="img/WhatsApp Image 2025-09-29 at 00.02.06_1d849b74.jpg" class="card-img-top" alt="شركة المستلزمات">
+          <div class="card-body">
+            <h5 class="card-title">شركة الأصيل للمستلزمات</h5>
+            <p class="card-text">
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star text-warning"></i>
+              <i class="bi bi-star text-warning"></i>
+            </p>
+            <div class="d-flex justify-content-between">
+              <button class="btn btn-outline-danger fav-btn">مفضل</button>
+              <button class="btn btn-outline-warning cart-btn">اطلب</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card bg-secondary text-light shadow-lg h-100">
+          <img src="img/WhatsApp Image 2025-09-29 at 00.02.07_afaadbbe.jpg" class="card-img-top" alt="شركة المستلزمات">
+          <div class="card-body">
+            <h5 class="card-title">شركة MI للمستلزمات</h5>
+            <p class="card-text">
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star text-warning"></i>
+              <i class="bi bi-star text-warning"></i>
+            </p>
+            <div class="d-flex justify-content-between">
+              <button class="btn btn-outline-danger fav-btn">مفضل</button>
+              <button class="btn btn-outline-warning cart-btn">اطلب</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card bg-secondary text-light shadow-lg h-100">
+          <img src="img/WhatsApp Image 2025-09-29 at 00.02.06_c1f8a3d9.jpg" class="card-img-top" alt="شركة المستلزمات">
+          <div class="card-body">
+            <h5 class="card-title">شركة فيوتشر للمستلزمات</h5>
+            <p class="card-text">
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star text-warning"></i>
+              <i class="bi bi-star text-warning"></i>
+            </p>
+            <div class="d-flex justify-content-between">
+              <button class="btn btn-outline-danger fav-btn">مفضل</button>
+              <button class="btn btn-outline-warning cart-btn">اطلب</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card bg-secondary text-light shadow-lg h-100">
+          <img src="img/WhatsApp Image 2025-09-29 at 13.50.39_d5583acf.jpg" class="card-img-top" alt="شركة المستلزمات">
+          <div class="card-body">
+            <h5 class="card-title">شركة الأمين للمستلزمات</h5>
+            <p class="card-text">
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star text-warning"></i>
+              <i class="bi bi-star text-warning"></i>
+            </p>
+            <div class="d-flex justify-content-between">
+              <button class="btn btn-outline-danger fav-btn">مفضل</button>
+              <button class="btn btn-outline-warning cart-btn">اطلب</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap + ملف JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+
+<br><br>
+
+  <footer>
+  <div class="footer-container">
+
+    <!-- عمود 1 -->
+    <div class="footer-col">
+      <h3>احسبلي</h3>
+      <p>كل ما تحتاجه لإدارة مشروعك.</p>
+      <p>
+            مقر الرئيسي،أسوان ، مصر <br>
+        +20 1122 716 835 <br>
+       karammohamedmostafa@gmail.com
+      </p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <!-- عمود 2 -->
+    <div class="footer-col">
+      <h3>الخدمات</h3>
+      <ul>
+        <li><a href="#">الحاسبة الذكية</a></li>
+        <li><a href="#">الدورات التعليمية</a></li>
+        <li><a href="#">سوق الدواجن</a></li>
+        <li><a href="#">الدعم البيطري</a></li>
+        <li><a href="#">تقارير وإحصائيات</a></li>
+      </ul>
+    </div>
+
+    <!-- عمود 3 -->
+    <div class="footer-col">
+      <h3>روابط إضافية</h3>
+      <ul>
+        <li><a href="#">المدونة</a></li>
+        <li><a href="#">دليل المشتريات</a></li>
+        <li><a href="#">تواصل معنا</a></li>
+        <li><a href="#">عن النظام</a></li>
+        <li><a href="#">سياسة الخصوصية</a></li>
+      </ul>
+    </div>
+
+    <!-- عمود 4 -->
+    <div class="footer-col">
+      <h3>من المدونة</h3>
+      <div class="blog-post">
+        <strong>24 سبتمبر</strong>
+        <p>أفضل طرق تقليل نفوق الدواجن في الدورة الإنتاجية.</p>
+        <span>5 تعليقات</span>
+      </div>
+      <div class="blog-post">
+        <strong>20 سبتمبر</strong>
+        <p>كيف تختار العلف المناسب لمزرعتك؟</p>
+        <span>2 تعليق</span>
+      </div>
+    </div>
+
+  </div>
+</footer>
+<div class="footer-bottom">
+  دواجن مزرعتي © – جميع الحقوق محفوظة 2025
+</div>
+</body>
+</html>

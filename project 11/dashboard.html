@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="container">
+    <h2>📊 لوحة التحكم</h2>
+    <p id="welcome">مرحباً، جاري تحميل بياناتك...</p>
+    <button id="logout">🚪 تسجيل الخروج</button>
+  </div>
+
+  <script>
+    // نتأكد إن فيه توكن متخزن
+    const token = localStorage.getItem("token");
+    if (!token) {
+      // لو مفيش توكن يرجع لصفحة تسجيل الدخول
+      window.location.href = "login.html";
+    }
+
+    // نجيب بيانات المستخدم من السيرفر
+    fetch("/api/me", {
+      method: "GET",
+      headers: {
+        "Authorization": "Bearer " + token
+      }
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.user) {
+        document.getElementById("welcome").innerText =
+          `👋 أهلاً ${data.user.fullname} (مزرعة: ${data.user.farmName})`;
+      } else {
+        document.getElementById("welcome").innerText = "❌ خطأ في جلب البيانات";
+      }
+    })
+    .catch(() => {
+      document.getElementById("welcome").innerText = "❌ لم يتم الاتصال بالسيرفر";
+    });
+
+    // تسجيل الخروج
+    document.getElementById("logout").addEventListener("click", () => {
+      localStorage.removeItem("token");
+      window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html>

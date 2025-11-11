@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حاسبة الدورة</title>
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="calculator.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- <header>📊 حاسبة الدورة</header> -->
+
+
+
+  <!-- الجزء العلوي (لوجو + أيقونات) -->
+   <div class="cart-container">
+  <div class="top-nav">
+    <div class="logo">📊 حاسبة الدورة</div>
+    <div class="icons">
+      <!-- <i class="fas fa-search" id="searchIcon"></i> -->
+      <a href="signup.html"><i class="fas fa-user-plus" id="signupIcon"></i></a>
+      <i class="fa-solid fa-bag-shopping" id="cartIcon"></i>
+  <span id="cart-count" ></span>
+      <i class="fas fa-heart" id="favIcon"></i>
+    </div>
+  </div>
+</div>
+  <!-- المنيو -->
+  <div class="main-menu">
+    <a href="index.html">HOME</a>
+    <a href="calculator.html">CALCULATOR</a>
+    <a href="guides.html">GUIDES</a>
+    <a href="market.html">MARKET</a>
+    <a href="dashboard.html">DASHOARD</a>
+  </div>
+
+  <!-- الكلمات الصفر -->
+ <div class="features">
+  <div class="feature">
+     <i class="fa-solid fa-drumstick-bite"></i>
+   إنتاج دواجن صحية 
+  </div>
+
+  <div class="feature">
+     <i class="fa-solid fa-seedling"></i>
+    علف عضوي متوازن
+  </div>
+
+  <div class="feature">
+     <i class="fa-solid fa-user-md"></i>
+    دعم بيطري مستمر
+  </div>
+
+  <div class="feature">
+     <i class="fa-solid fa-chart-line"></i>
+    تقارير وإحصائيات دقيقة
+  </div>
+</div>
+ 
+  <!-- البوب اب -->
+  <div id="popup" class="popup" style="display:none; justify-content:center; align-items:center; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5);">
+    <div class="popup-content" style="background:#fff; padding:20px; border-radius:10px; min-width:300px; text-align:center; position:relative;">
+      <span id="closePopup" style="position:absolute; top:10px; right:15px; cursor:pointer; font-size:20px; font-weight:bold;">&times;</span>
+      <div id="popupBody">هنا هيظهر المحتوى</div>
+    </div>
+  </div>
+
+  <div class="container py-5">
+
+  <!-- الفورم اليومي -->
+  <div class="card p-4 mb-4">
+    <h3 class="mb-3">📅 النموذج اليومي</h3>
+    <form id="daily-form">
+      <div class="row g-3">
+        <div class="col-md-3"><label class="form-label">اليوم</label><input type="text" id="day" class="form-control" required></div>
+        <div class="col-md-3"><label class="form-label">عدد الطيور</label><input type="number" id="birds" class="form-control" required></div>
+        <div class="col-md-3"><label class="form-label">كمية العلف (كجم)</label><input type="number" id="feed" class="form-control" required></div>
+        <div class="col-md-3"><label class="form-label">مشتريات الأدوية</label><input type="text" id="medicine" class="form-control" required></div>
+        <div class="col-md-6"><label class="form-label">النفايات</label><input type="text" id="waste" class="form-control"></div>
+        <div class="col-md-6" id="addition-fields"><label class="form-label">إضافات</label><input type="text" name="addition[]" class="form-control addition-input"></div>
+      </div>
+      <button class="btn btn-primary mt-3">حفظ اليوم</button>
+    </form>
+  </div>
+
+  <!-- جدول الملخص -->
+  <div class="card p-4 mb-4">
+    <h3>📊 ملخص اليوم</h3>
+    <table class="table table-bordered mt-3" id="summary-table">
+      <thead class="table-light">
+        <tr>
+          <th>اليوم</th>
+          <th>عدد الطيور</th>
+          <th>كمية العلف (كجم)</th>
+          <th>مشتريات الأدوية</th>
+          <th>النافق</th>
+          <th>الإضافات</th>
+          <th>إجراء</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- فورم الحساب النهائي -->
+  <div class="card p-4 mb-4">
+    <h3>💰 التقرير النهائي</h3>
+    <form id="final-form">
+      <div class="row g-3">
+        <div class="col-md-4"><label class="form-label">عدد العمال</label><input type="number" id="workers" class="form-control"></div>
+        <div class="col-md-4"><label class="form-label">مرتبات شهرية</label><input type="number" id="salaries" class="form-control"></div>
+        <div class="col-md-4"><label class="form-label">مصاريف الكهرباء</label><input type="number" id="electricity" class="form-control"></div>
+        <div class="col-md-4"><label class="form-label">مصاريف أخرى</label><input type="number" id="expenses" class="form-control"></div>
+        <div class="col-md-4"><label class="form-label">المبيعات (جنيه)</label><input type="number" id="sold" class="form-control"></div>
+        <div class="col-md-4"><label class="form-label">المشتريات (جنيه)</label><input type="number" id="bought" class="form-control"></div>
+        <div class="col-md-4"><label class="form-label">تكلفة العلف</label><input type="number" id="feedcost" class="form-control"></div>
+        <div class="col-md-4"><label class="form-label">استهلاك العلف (كجم)</label><input type="number" id="feedconsumed" class="form-control"></div>
+        <div class="col-md-4"><label class="form-label">أتعاب المهندس / النسبة</label><input type="text" id="supervisor" class="form-control"></div>
+        <div class="col-md-4"><label class="form-label">ملاحظات إضافية</label><input type="text" id="notes" class="form-control"></div>
+      </div>
+      <button class="btn btn-success mt-3">احسب</button>
+    </form>
+    <div class="mt-3 result-box" id="final-result"></div>
+  </div>
+
+  <!-- الجراف -->
+  <div class="card p-4">
+    <h3>📈 الجراف</h3>
+    <canvas id="chart"></canvas>
+  </div>
+
+</div>
+
+
+  
+  <footer>
+  <div class="footer-container">
+
+    <!-- عمود 1 -->
+    <div class="footer-col">
+      <h3>احسبلي</h3>
+      <p>كل ما تحتاجه لإدارة مشروعك.</p>
+      <p>
+            مقر الرئيسي،أسوان ، مصر <br>
+        +20 1122 716 835 <br>
+       karammohamedmostafa@gmail.com
+      </p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <!-- عمود 2 -->
+    <div class="footer-col">
+      <h3>الخدمات</h3>
+      <ul>
+        <li><a href="#">الحاسبة الذكية</a></li>
+        <li><a href="#">الدورات التعليمية</a></li>
+        <li><a href="#">سوق الدواجن</a></li>
+        <li><a href="#">الدعم البيطري</a></li>
+        <li><a href="#">تقارير وإحصائيات</a></li>
+      </ul>
+    </div>
+
+    <!-- عمود 3 -->
+    <div class="footer-col">
+      <h3>روابط إضافية</h3>
+      <ul>
+        <li><a href="#">المدونة</a></li>
+        <li><a href="#">دليل المشتريات</a></li>
+        <li><a href="#">تواصل معنا</a></li>
+        <li><a href="#">عن النظام</a></li>
+        <li><a href="#">سياسة الخصوصية</a></li>
+      </ul>
+    </div>
+
+    <!-- عمود 4 -->
+    <div class="footer-col">
+      <h3>من المدونة</h3>
+      <div class="blog-post">
+        <strong>24 سبتمبر</strong>
+        <p>أفضل طرق تقليل نفوق الدواجن في الدورة الإنتاجية.</p>
+        <span>5 تعليقات</span>
+      </div>
+      <div class="blog-post">
+        <strong>20 سبتمبر</strong>
+        <p>كيف تختار العلف المناسب لمزرعتك؟</p>
+        <span>2 تعليق</span>
+      </div>
+    </div>
+
+  </div>
+</footer>
+<div class="footer-bottom">     
+     نظام إدارة  دورات الدواجن © – جميع الحقوق محفوظة 2025
+</div>
+</body>
+</html>
